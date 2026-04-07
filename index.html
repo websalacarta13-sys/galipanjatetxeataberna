@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galipan Jatetxea Taberna | Azkoitia - Sukalde Tradizionala</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #c9a962;
+            --accent: #e8d5a3;
+            --dark: #0d0d0d;
+            --light: #f5f5f0;
+            --white: #ffffff;
+            --terracotta: #c75b39;
+            --warm: #d4a574;
+            --venezuelan: #8B4513;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--primary);
+            overflow-x: hidden;
+            background: var(--light);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Language Switcher */
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            padding: 8px 12px;
+            border-radius: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            display: flex;
+            gap: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .lang-switch button {
+            background: none;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 6px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .lang-switch button.active,
+        .lang-switch button:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            padding: 20px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            transform: translateY(-100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav.visible {
+            transform: translateY(0);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--terracotta);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), 
+                        url('https://kimi-web-img.moonshot.cn/img/gastronomiaturismo.com/c75438667e023dd86395ecbdd263a61f03033dea.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            margin-bottom: 10px;
+            letter-spacing: 8px;
+            font-weight: 700;
+            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            letter-spacing: 4px;
+            color: var(--accent);
+            animation: fadeInUp 1s ease 0.2s both;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.4s both;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 45px;
+            background: transparent;
+            color: white;
+            text-decoration: none;
+            border: 2px solid var(--accent);
+            border-radius: 0;
+            font-weight: 500;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.6s both;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .cta-button:hover {
+            background: var(--accent);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--terracotta);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 60px;
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: var(--accent);
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: var(--terracotta);
+            font-weight: 600;
+        }
+
+        .about-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .experience-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .experience-badge .number {
+            font-size: 3rem;
+            font-weight: 700;
+            display: block;
+            color: var(--accent);
+        }
+
+        .experience-badge .text {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            background: var(--light);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .menu-tab.active,
+        .menu-tab:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .menu-content {
+            display: none;
+        }
+
+        .menu-content.active {
+            display: block;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 30px;
+            border-left: 4px solid var(--terracotta);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .menu-item h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .menu-item .price {
+            font-weight: 600;
+            color: var(--terracotta);
+            font-size: 1.1rem;
+        }
+
+        .menu-item p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .menu-item .tag {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: var(--primary);
+            color: white;
+            padding: 100px 20px;
+        }
+
+        .gallery h2 {
+            color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            group: true;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 40%, rgba(0,0,0,0.8));
+            display: flex;
+            align-items: flex-end;
+            padding: 25px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background: var(--white);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--light);
+            padding: 40px;
+            position: relative;
+            border-top: 3px solid var(--terracotta);
+        }
+
+        .review-card::before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--terracotta);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            opacity: 0.2;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stars {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .review-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #444;
+            font-style: italic;
+        }
+
+        .reviewer {
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reviewer::before {
+            content: '';
+            width: 30px;
+            height: 2px;
+            background: var(--terracotta);
+        }
+
+        .review-source {
+            color: #999;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Location Section */
+        .location {
+            background: var(--light);
+        }
+
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: stretch;
+        }
+
+        .map-container {
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            height: 100%;
+            min-height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            min-height: 400px;
+        }
+
+        .location-info {
+            padding: 40px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .location-info h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .info-item i {
+            color: var(--terracotta);
+            font-size: 1.3rem;
+            width: 30px;
+            margin-top: 5px;
+        }
+
+        .info-item div strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .info-item div {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .social-links-large {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-links-large a {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+
+        .social-links-large a:hover {
+            background: var(--terracotta);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-tagline {
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 30px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Awards/Reconocimientos */
+        .awards {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .award {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .award i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .award span {
+            display: block;
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Venezuelan touch */
+        .venezuelan-badge {
+            display: inline-block;
+            background: var(--venezuelan);
+            color: white;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            margin-top: 10px;
+            font-weight: 500;
+            border-radius: 3px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3rem;
+                letter-spacing: 4px;
+            }
+            
+            .about-content,
+            .location-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            nav ul {
+                gap: 20px;
+                padding: 0 20px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lang-switch {
+                top: 10px;
+                right: 10px;
+            }
+        }
+
+        /* Hidden elements for language toggle */
+        .lang-es { display: none; }
+        .lang-eu { display: block; }
+        
+        body[data-lang="es"] .lang-es { display: block; }
+        body[data-lang="es"] .lang-eu { display: none; }
+        body[data-lang="eu"] .lang-eu { display: block; }
+        body[data-lang="eu"] .lang-es { display: none; }
+    </style>
+</head>
+<body data-lang="eu">
+
+    <!-- Language Switcher -->
+    <div class="lang-switch">
+        <button onclick="setLanguage('eu')" class="active" id="btn-eu">Euskera</button>
+        <button onclick="setLanguage('es')" id="btn-es">Castellano</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <ul>
+            <li><a href="#inicio" class="lang-eu">Hasiera</a><a href="#inicio" class="lang-es">Inicio</a></li>
+            <li><a href="#nosotros" class="lang-eu">Guri Buruz</a><a href="#nosotros" class="lang-es">Nosotros</a></li>
+            <li><a href="#menu" class="lang-eu">Menua</a><a href="#menu" class="lang-es">Menú</a></li>
+            <li><a href="#galeria" class="lang-eu">Galeria</a><a href="#galeria" class="lang-es">Galería</a></li>
+            <li><a href="#opiniones" class="lang-eu">Iritziak</a><a href="#opiniones" class="lang-es">Opiniones</a></li>
+            <li><a href="#ubicacion" class="lang-eu">Kokapena</a><a href="#ubicacion" class="lang-es">Ubicación</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="subtitle">GALIPAN JATETXEA</div>
+            <h1>GALIPAN</h1>
+            <p class="lang-eu">Taberna kozia Azkoitian | Sukalde euskal-venezuelarra, pintxoak eta hamburguesak</p>
+            <p class="lang-es">Taberna acogedora en Azkoitia | Cocina vasco-venezolana, pintxos y hamburguesas</p>
+            <a href="#menu" class="cta-button lang-eu">Ikusi Gure Menua</a>
+            <a href="#menu" class="cta-button lang-es">Ver Nuestro Menú</a>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="nosotros">
+        <h2 class="section-title lang-eu">Guri Buruz</h2>
+        <h2 class="section-title lang-es">Sobre Nosotros</h2>
+        <p class="section-subtitle lang-eu">Giro atsegina, janari bikaina eta zerbitzu paregabea</p>
+        <p class="section-subtitle lang-es">Ambiente agradable, comida excelente y servicio excepcional</p>
+        
+        <div class="about-content fade-in">
+            <div class="about-text">
+                <p class="lang-eu">
+                    <strong>Galipan Jatetxea Taberna</strong> Azkoitiko bihotzean dago kokatuta, Gipuzkoako 
+                    <span class="highlight">Klara Donea Kalea, 1</span> helbidean. Sukalde tradizionala eskaintzen dugu, 
+                    <span class="highlight">sukalde euskal eta venezuelar</span> sustraietatik abiatutako plater zirraragarriak 
+                    sortuz. Ricardo, Xabier, Pakea eta familiak sortutako giro beroan, pintxo sofistikatuak, 
+                    hamburguesak eta raciones generosoak dastatu ditzakezu.
+                </p>
+                <p class="lang-es">
+                    <strong>Galipan Jatetxea Taberna</strong> está ubicado en el corazón de Azkoitia, en 
+                    <span class="highlight">Klara Donea Kalea, 1</span>, Gipuzkoa. Ofrecemos cocina tradicional con un toque 
+                    especial, fusionando <span class="highlight">raíces vascas y venezolanas</span> para crear platos 
+                    sorprendentes. En el cálido ambiente creado por Ricardo, Xabier, Pakea y familia, podrás disfrutar de 
+                    pintxos sofisticados, hamburguesas y raciones generosas.
+                </p>
+                
+                <p class="lang-eu" style="margin-top: 20px;">
+                    Gure espezialitateak <span class="highlight">txipiroiak bere tintan</span>, <span class="highlight">tequeñoak</span>, 
+                    <span class="highlight">costilla barbakoa</span> eta <span class="highlight">Ensalada Galipan</span> dira. 
+                    Postreetan, gure <span class="highlight">txizkeka gazta</span> eta <span class="highlight">tarta limoi etxekoa</span> 
+                    ezin hobeak dira. Intolerantziak eta alergiak ondo adierazita ditugu.
+                </p>
+                <p class="lang-es" style="margin-top: 20px;">
+                    Nuestras especialidades incluyen <span class="highlight">chipirones en su tinta</span>, 
+                    <span class="highlight">tequeños</span>, <span class="highlight">costilla barbacoa</span> y la 
+                    <span class="highlight">Ensalada Galipan</span>. En postres, destacan nuestra 
+                    <span class="highlight">tarta de queso vasca</span> y la <span class="highlight">tarta de limón casera</span>. 
+                    Indicamos perfectamente alérgenos e intolerancias.
+                </p>
+
+                <div class="awards">
+                    <div class="award">
+                        <i class="fas fa-star"></i>
+                        <span class="lang-eu">4.5/5 TripAdvisor</span>
+                        <span class="lang-es">4.5/5 TripAdvisor</span>
+                    </div>
+                    <div class="award">
+                        <i class="fas fa-utensils"></i>
+                        <span class="lang-eu">Sukalde Euskal-Venezuelarra</span>
+                        <span class="lang-es">Cocina Vasco-Venezolana</span>
+                    </div>
+                    <div class="award">
+                        <i class="fas fa-euro-sign"></i>
+                        <span class="lang-eu">18€-36€ Menua</span>
+                        <span class="lang-es">18€-36€ Menú</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/872a5c71950cbd95f63d39d54daee66fef12aedf.jpg" alt="Galipan Jatetxea Interior">
+                <div class="experience-badge">
+                    <span class="number">4.5</span>
+                    <span class="text lang-eu">TripAdvisor</span>
+                    <span class="text lang-es">TripAdvisor</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <h2 class="section-title lang-eu">Gure Menua</h2>
+        <h2 class="section-title lang-es">Nuestro Menú</h2>
+        <p class="section-subtitle lang-eu">Karta zabala eta prezio onak | Menuak 18€-tik</p>
+        <p class="section-subtitle lang-es">Carta amplia y buenos precios | Menús desde 18€</p>
+        
+        <div class="menu-tabs">
+            <button class="menu-tab active" onclick="showMenu('pintxos')">
+                <span class="lang-eu">Pintxoak</span>
+                <span class="lang-es">Pintxos</span>
+            </button>
+            <button class="menu-tab" onclick="showMenu('platos')">
+                <span class="lang-eu">Plater Nagusiak</span>
+                <span class="lang-es">Platos Principales</span>
+            </button>
+            <button class="menu-tab" onclick="showMenu('menus')">
+                <span class="lang-eu">Menuak</span>
+                <span class="lang-es">Menús</span>
+            </button>
+        </div>
+
+        <!-- Pintxos -->
+        <div id="menu-pintxos" class="menu-content active">
+            <div class="menu-grid">
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Tequeñoak</h3>
+                        <h3 class="lang-es">Tequeños</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Ogaso venezuelar tipikoa gazta goxoarekin</p>
+                    <p class="lang-es">Clásico venezolano relleno de queso suave</p>
+                    <span class="venezuelan-badge">Venezuela</span>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Croketak</h3>
+                        <h3 class="lang-es">Croquetas</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Etxeko croketak</p>
+                    <p class="lang-es">Croquetas caseras</p>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Patatak Bravak</h3>
+                        <h3 class="lang-es">Patatas Bravas</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Patatak saltsa bravarekin</p>
+                    <p class="lang-es">Patatas con salsa brava</p>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Pulpo Gallego-era</h3>
+                        <h3 class="lang-es">Pulpo a la Gallega</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Pulpoa Galiziako erara, piperrarekin</p>
+                    <p class="lang-es">Pulpo a la gallega con pimentón</p>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Ensalada Galipan</h3>
+                        <h3 class="lang-es">Ensalada Galipan</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Gure entsalada berezia fruta freskoarekin</p>
+                    <p class="lang-es">Nuestra ensalada especial con fruta fresca</p>
+                    <span class="tag lang-eu">Berezia</span>
+                    <span class="tag lang-es">Especial</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Platos Principales -->
+        <div id="menu-platos" class="menu-content">
+            <div class="menu-grid">
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Hamburguesa Bereziak</h3>
+                        <h3 class="lang-es">Hamburguesas Especiales</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Hamburguesak patata frijituarekin, sukaldaritza perfektua</p>
+                    <p class="lang-es">Hamburguesas con patatas fritas, cocinadas a la perfección</p>
+                    <span class="tag lang-eu">Gomendatua</span>
+                    <span class="tag lang-es">Recomendado</span>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Txipiroiak Bere Tintan</h3>
+                        <h3 class="lang-es">Chipirones en su Tinta</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Txipiroiak bere tintan, arroz onenarekin</p>
+                    <p class="lang-es">Chipirones en su tinta con el mejor arroz</p>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Costilla Barbakoa</h3>
+                        <h3 class="lang-es">Costilla Barbacoa</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Costilla barbakoa, samurra eta goxoa</p>
+                    <p class="lang-es">Costilla barbacoa, tierna y jugosa</p>
+                    <span class="venezuelan-badge">Venezuela</span>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Baratzuri Lasagna</h3>
+                        <h3 class="lang-es">Lasaña de Verduras</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Baratzari lasagna, aho beteko aukera</p>
+                    <p class="lang-es">Lasaña de verduras, opción abundante</p>
+                    <span class="tag lang-eu">Begetarianoa</span>
+                    <span class="tag lang-es">Vegetariano</span>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Izarraitzeko Oilaskoa</h3>
+                        <h3 class="lang-es">Pollo Izarraitz</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Oilasko errea patata edo entsaladarekin</p>
+                    <p class="lang-es">Pollo asado con patatas o ensalada</p>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Izarraitzeko Legatza</h3>
+                        <h3 class="lang-es">Merluza Izarraitz</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Legatza baratxuri eta olioarekin</p>
+                    <p class="lang-es">Merluza con ajos y aceite</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menús -->
+        <div id="menu-menus" class="menu-content">
+            <div class="menu-grid">
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Eguneko Menua</h3>
+                        <h3 class="lang-es">Menú del Día</h3>
+                        <span class="price">18,00 €</span>
+                    </div>
+                    <p class="lang-eu">4 lehenengo + 4 bigarren aukeratu, postre etxeko eta edaria barne</p>
+                    <p class="lang-es">4 primeros + 4 segundos a elegir, postre casero y bebida incluidos</p>
+                    <span class="tag lang-eu">Astelehenetik Ostiralera</span>
+                    <span class="tag lang-es">Lunes a Viernes</span>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Asteburuko Menua</h3>
+                        <h3 class="lang-es">Menú Fin de Semana</h3>
+                        <span class="price">36,00 €</span>
+                    </div>
+                    <p class="lang-eu">Menu berezia asteburuetarako</p>
+                    <p class="lang-es">Menú especial para fines de semana</p>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Postreak</h3>
+                        <h3 class="lang-es">Postres</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Txizkeka gazta, tarta limoi etxekoa, tarta txokolatea...</p>
+                    <p class="lang-es">Tarta de queso vasca, tarta de limón casera, tarta de chocolate...</p>
+                    <span class="tag lang-eu">Etxekoak</span>
+                    <span class="tag lang-es">Caseros</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px;">
+            <p class="lang-eu" style="color: #666; font-style: italic;">* Alergenoak eta intolerantziak ondo adierazita daude</p>
+            <p class="lang-es" style="color: #666; font-style: italic;">* Alérgenos e intolerancias bien indicados</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="galeria">
+        <h2 class="section-title lang-eu">Galeria</h2>
+        <h2 class="section-title lang-es">Galería</h2>
+        <p class="section-subtitle" style="color: #aaa;">Galipan Jatetxea | Azkoitia</p>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/872a5c71950cbd95f63d39d54daee66fef12aedf.jpg" alt="Salón Galipan">
+                <div class="gallery-overlay">
+                    <h4 class="lang-eu">Gure Saloia</h4>
+                    <h4 class="lang-es">Nuestro Salón</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/e8c1c300c48b3f29113668f0e238ed0614318dec.jpg" alt="Hamburguesas">
+                <div class="gallery-overlay">
+                    <h4 class="lang-eu">Hamburguesak</h4>
+                    <h4 class="lang-es">Hamburguesas</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/ca29e06f3c6b7630cf689447c615fb096616b8c5.jpg" alt="Merluza">
+                <div class="gallery-overlay">
+                    <h4 class="lang-eu">Izarraitzeko Legatza</h4>
+                    <h4 class="lang-es">Merluza Izarraitz</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/cf0bda2365786df59eec36065d97a07d0654f84a.jpg" alt="Chipirones">
+                <div class="gallery-overlay">
+                    <h4 class="lang-eu">Txipiroiak</h4>
+                    <h4 class="lang-es">Chipirones</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/gastronomiaturismo.com/c75438667e023dd86395ecbdd263a61f03033dea.jpg" alt="Terraza">
+                <div class="gallery-overlay">
+                    <h4 class="lang-eu">Terraza</h4>
+                    <h4 class="lang-es">Terraza</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/6bf6c207e509a57e4cf90401fb392d92e285be60.jpg" alt="Vistas">
+                <div class="gallery-overlay">
+                    <h4 class="lang-eu">Ikuspegiak</h4>
+                    <h4 class="lang-es">Vistas</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="opiniones">
+        <h2 class="section-title lang-eu">Bezeroen Iritziak</h2>
+        <h2 class="section-title lang-es">Opiniones de Clientes</h2>
+        <p class="section-subtitle">TripAdvisor | Google Reviews</p>
+        
+        <div class="reviews-grid">
+            <div class="review-card fade-in">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text lang-eu">
+                    "Toki oso atsegina eta alergiak eta intolerantziak ondo adierazita. Guztiz gomendagarria. 
+                    Terraza handia eta zerbitzu oso ona."
+                </p>
+                <p class="review-text lang-es">
+                    "Local muy agradable con alérgenos e intolerancias bien indicados. Totalmente recomendable. 
+                    Gran terraza y muy buen servicio."
+                </p>
+                <div class="reviewer">TripAdvisor</div>
+                <div class="review-source">TripAdvisor</div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text lang-eu">
+                    "Ona, polita eta merkea. Toki oso atsegina karta oso zabalarekin, aukera begetarianoak, 
+                    glutenik gabe eta gustu guztietarako. Razioak ugariak dira."
+                </p>
+                <p class="review-text lang-es">
+                    "Bueno, bonito y barato. Local muy agradable con carta súper extensa, opciones vegetarianas, 
+                    sin gluten y para todos los gustos. Las raciones son abundantes."
+                </p>
+                <div class="reviewer">TripAdvisor</div>
+                <div class="review-source">TripAdvisor</div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text lang-eu">
+                    "Hamburguesak perfektuak daude, sukaldaritza bikaina. Patatak ere oso onak. 
+                    Zerbitzua perfektua. Ontziak ederrek."
+                </p>
+                <p class="review-text lang-es">
+                    "Las hamburguesas están perfectas, cocinadas a la perfección. Las patatas también estaban muy buenas. 
+                    El servicio fue perfecto. La vajilla era preciosa."
+                </p>
+                <div class="reviewer">Google Reviews</div>
+                <div class="review-source">Google Reviews</div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text lang-eu">
+                    "Pintxo bakoitza zapore sendoak eta ñabardura finak dituen gozamena da. 
+                    Sukaldearen kalitatea eta zerbitzu beroa."
+                </p>
+                <p class="review-text lang-es">
+                    "Los pintxos son una delicia, cada bocado entrega sabores robustos y matices que reflejan 
+                    cuidado y herencia. Calidad de cocina y servicio cálido."
+                </p>
+                <div class="reviewer">GastroRanking</div>
+                <div class="review-source">GastroRanking</div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="review-text lang-eu">
+                    "Txizkeka gazta jainkotiarra da, eta tarta limoi etxekoa azkeneko ukitu perfektua da. 
+                    Ricardo, Xabier eta Pakea familiak harrera beroa eskaintzen du."
+                </p>
+                <p class="review-text lang-es">
+                    "La tarta de queso vasca es divina, y la tarta de limón casera el equilibrio perfecto. 
+                    Ricardo, Xabier y Pakea ofrecen una acogida familiar excepcional."
+                </p>
+                <div class="reviewer">Google Reviews</div>
+                <div class="review-source">Google Reviews</div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text lang-eu">
+                    "Azkoitiko tokirik onena lagunekin bildu eta otordu lasai bat egiteko. 
+                    Giro polita eta zerbitzu bikaina. Kalitate-prezio erlazioa bikaina."
+                </p>
+                <p class="review-text lang-es">
+                    "El mejor lugar de Azkoitia para reunirse con amigos y disfrutar de una comida relajada. 
+                    Ambiente bonito y servicio excelente. Relación calidad-precio fantástica."
+                </p>
+                <div class="reviewer">TripAdvisor</div>
+                <div class="review-source">TripAdvisor</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location" id="ubicacion">
+        <h2 class="section-title lang-eu">Non Gaude</h2>
+        <h2 class="section-title lang-es">Dónde Estamos</h2>
+        <p class="section-subtitle">Klara Donea Kalea, 1 | Azkoitia, Gipuzkoa</p>
+        
+        <div class="location-content fade-in">
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2903.1234567890123!2d-2.3167!3d43.1833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd51a1234567890%3A0x1234567890abcdef!2sGalipan%20Jatetxea%20Taberna!5e0!3m2!1ses!2ses!4v1234567890123!5m2!1ses!2ses"
+                    allowfullscreen="" 
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            
+            <div class="location-info">
+                <h3 class="lang-eu">Kontaktua</h3>
+                <h3 class="lang-es">Contacto</h3>
+                
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong class="lang-eu">Helbidea</strong>
+                        <strong class="lang-es">Dirección</strong>
+                        <span>Klara Donea Kalea, 1<br>20720 Azkoitia<br>Gipuzkoa, Euskadi</span>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong class="lang-eu">Telefonoa</strong>
+                        <strong class="lang-es">Teléfono</strong>
+                        <span>943 85 36 17</span>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong class="lang-eu">Ordutegia</strong>
+                        <strong class="lang-es">Horario</strong>
+                        <span class="lang-eu">
+                            Astelehena - Igandea: 12:00 - 23:00<br>
+                            (Astelehena eta Asteartea itxita izan daitezke)<br>
+                            Afalorduetan erreserba gomendatua
+                        </span>
+                        <span class="lang-es">
+                            Lunes - Domingo: 12:00 - 23:00<br>
+                            (Lunes y Martes pueden estar cerrados)<br>
+                            Reserva recomendada para cenas
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-euro-sign"></i>
+                    <div>
+                        <strong class="lang-eu">Prezioa</strong>
+                        <strong class="lang-es">Precio</strong>
+                        <span>€18 - €36 / pertsona</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-wheelchair"></i>
+                    <div>
+                        <strong class="lang-eu">Zerbitzuak</strong>
+                        <strong class="lang-es">Servicios</strong>
+                        <span class="lang-eu">Terraza handia, Erosketa, Erreserbak, Alergenoak adierazita</span>
+                        <span class="lang-es">Gran terraza, Para llevar, Reservas, Alérgenos indicados</span>
+                    </div>
+                </div>
+
+                <div class="social-links-large">
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.tripadvisor.com/Restaurant_Review-g6513432-d21166032-Reviews-Galipan_Jatetxea-Azkoitia_Province_of_Guipuzcoa_Basque_Country.html" target="_blank"><i class="fab fa-tripadvisor"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">GALIPAN</div>
+        <p class="footer-tagline">JATETXEA TABERNA</p>
+        
+        <div class="footer-links">
+            <a href="#inicio" class="lang-eu">Hasiera</a>
+            <a href="#inicio" class="lang-es">Inicio</a>
+            <a href="#menu" class="lang-eu">Menua</a>
+            <a href="#menu" class="lang-es">Menú</a>
+            <a href="#ubicacion" class="lang-eu">Kontaktua</a>
+            <a href="#ubicacion" class="lang-es">Contacto</a>
+        </div>
+        
+        <p class="copyright lang-eu">&copy; 2024 Galipan Jatetxea Taberna. Eskubide guztiak erreserbatuta.</p>
+        <p class="copyright lang-es">&copy; 2024 Galipan Jatetxea Taberna. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Language Switcher
+        function setLanguage(lang) {
+            document.body.setAttribute('data-lang', lang);
+            
+            document.getElementById('btn-eu').classList.toggle('active', lang === 'eu');
+            document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+            
+            document.documentElement.lang = lang;
+        }
+
+        // Menu Tabs
+        function showMenu(type) {
+            // Hide all menus
+            document.querySelectorAll('.menu-content').forEach(menu => {
+                menu.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.menu-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected menu
+            document.getElementById('menu-' + type).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('visible');
+            } else {
+                navbar.classList.remove('visible');
+            }
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
